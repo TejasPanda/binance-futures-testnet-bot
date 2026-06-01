@@ -1,0 +1,3 @@
+2026-06-01 21:24:06 INFO trading_bot STOP_LIMIT Request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.01', 'price': '112500', 'stopPrice': '112000', 'timeInForce': 'GTC'}
+
+2026-06-01 21:24:07 INFO trading_bot STOP_LIMIT Response: algoId=1000000092800269 algoStatus=NEW price=112500.00 triggerPrice=112000.00
