@@ -7,7 +7,7 @@ A small Python application that places orders on Binance Futures Testnet (USDT-M
 - Place `MARKET`, `LIMIT`, and `STOP_LIMIT` orders
 - Support `BUY` and `SELL` sides
 - Two modes: CLI flags or interactive prompts
-- Validates all input before sending any request
+- Validates required fields, supported order types, sides, positive numeric values, and USDT-M symbols before sending requests
 - Logs API requests, responses, and errors to a file
 - Handles invalid input, API errors, and network failures gracefully
 
@@ -45,7 +45,7 @@ BINANCE_API_KEY=your_api_key
 BINANCE_API_SECRET=your_api_secret
 ```
 
-The CLI reads these before parsing arguments and exits with a clear message if either is missing.
+The CLI loads `.env` on startup and exits with a clear message if either credential is missing.
 
 ## Usage
 
@@ -66,8 +66,10 @@ python cli.py --symbol BTCUSDT --side SELL --order-type LIMIT --quantity 0.01 --
 Stop-limit order:
 
 ```bash
-python cli.py --symbol BTCUSDT --side BUY --order-type STOP_LIMIT --quantity 0.01 --price 30000 --stop-price 29500
+python cli.py --symbol BTCUSDT --side BUY --order-type STOP_LIMIT --quantity 0.01 --price 112500 --stop-price 112000
 ```
+
+For STOP_LIMIT examples, adjust `--price` and `--stop-price` around the current testnet market price if Binance rejects the order as immediately triggered.
 
 ### Interactive mode
 
@@ -95,11 +97,13 @@ The CLI prints:
    * STOP_LIMIT orders: `algoId`, `algoStatus`, `price`, `triggerPrice`
 3. Success or failure message
 
-Logs are written to `logs/trading_bot.log` by default and include API requests, responses, and errors. Warnings and errors may also appear in the terminal.
+Runtime logs are written to `logs/trading_bot.log` by default and include API requests, responses, and errors. Warnings and errors may also appear in the terminal.
 
 ## Assumptions
 
 - The app targets Binance Futures Testnet (`https://testnet.binancefuture.com`).
+- Symbols are expected to be USDT-M futures symbols ending in `USDT`, such as `BTCUSDT`.
+- Local validation checks input shape and required fields. Exchange-specific rules such as exact tick size, lot size, and account state are left to the Binance API response.
 - `LIMIT` orders require `--price`.
 - `MARKET` orders must not include a price (the Binance API rejects it).
 - `STOP_LIMIT` orders require both `--price` and `--stop-price`.

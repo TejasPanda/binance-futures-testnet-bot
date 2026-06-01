@@ -23,11 +23,18 @@ def _parse_positive_decimal(raw_value: str | None, field_name: str) -> Decimal:
 
 
 def validate_symbol(symbol: str) -> str:
-    if not symbol or not symbol.isalnum():
+    if not symbol:
         raise ValueError(
-            "Symbol must be a non-empty alphanumeric string, e.g. BTCUSDT"
+            "Symbol must be a non-empty USDT-M futures symbol, e.g. BTCUSDT"
         )
-    return symbol.upper()
+
+    symbol = symbol.upper()
+    if not symbol.isalnum() or not symbol.endswith("USDT"):
+        raise ValueError(
+            "Symbol must be an alphanumeric USDT-M futures symbol, e.g. BTCUSDT"
+        )
+
+    return symbol
 
 
 def validate_side(side: str) -> str:
